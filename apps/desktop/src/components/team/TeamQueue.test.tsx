@@ -30,6 +30,7 @@ function renderTeam(on = true) {
       onOpenBot={vi.fn<(botId: string) => void>()}
       onCreateBot={vi.fn<() => void>()}
       onDeleteBot={vi.fn<(botId: string) => void>()}
+      onReorderBots={vi.fn<(projectId: string, botIds: readonly string[]) => void>()}
       team={on ? TEAM_STATUS : null}
       onWake={on ? onWake : undefined}
       onSleep={on ? onSleep : undefined}

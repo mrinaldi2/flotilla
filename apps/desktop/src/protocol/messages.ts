@@ -309,6 +309,12 @@ export type ServerPush =
     }
   | { readonly type: "message_new"; readonly message: BusMessage }
   | { readonly type: "bot_updated"; readonly bot: Bot }
+  | {
+      readonly type: "bots_reordered";
+      readonly project_id: string;
+      /** Every live bot in the project, in its new order. */
+      readonly bot_ids: readonly string[];
+    }
   | { readonly type: "project_updated"; readonly project: Project }
   | { readonly type: "workers_updated"; readonly project_id: string }
   /** The running count or the queue changed (0.23.0, `team_on_demand_v1`). */

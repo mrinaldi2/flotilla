@@ -29,6 +29,7 @@ export const Team: Story = () => (
       onOpenBot={noop}
       onCreateBot={noop}
       onDeleteBot={noop}
+      onReorderBots={noop}
     />
   </div>
 );
@@ -54,6 +55,7 @@ export const OnDemand: Story = () => (
       onOpenBot={noop}
       onCreateBot={noop}
       onDeleteBot={noop}
+      onReorderBots={noop}
       team={TEAM_STATUS}
       onWake={noop}
       onSleep={noop}

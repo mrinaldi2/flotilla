@@ -23,6 +23,7 @@ interface TeamTabProps {
   readonly addToast: AddToast;
   readonly onCreateBot: (projectId: string) => Promise<void>;
   readonly onDeleteBot: (botId: string) => Promise<void>;
+  readonly onReorderBots: (projectId: string, botIds: readonly string[]) => void;
 }
 
 /** Failed deliveries per bot, for the Team cards' badge. */
@@ -58,6 +59,7 @@ export default function TeamTab(props: TeamTabProps): ReactElement {
       onOpenBot={(botId) => daemon.select({ kind: "bot", botId })}
       onCreateBot={() => void props.onCreateBot(project.id)}
       onDeleteBot={(botId) => void props.onDeleteBot(botId)}
+      onReorderBots={props.onReorderBots}
       team={team}
       allBots={daemon.bots}
       onWake={on ? (botId) => send(botId, "wake") : undefined}

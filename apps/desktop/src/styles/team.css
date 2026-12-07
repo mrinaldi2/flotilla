@@ -235,3 +235,55 @@
   z-index: 1;
   align-self: flex-start;
 }
+
+/* Rearranging cards: the insertion line sits in the gap the card will land in. */
+.team-grid-dragging,
+.team-grid-dragging .team-card {
+  cursor: grabbing;
+}
+
+.team-card-dragging {
+  opacity: 0.55;
+}
+
+.team-card-drop-y.team-card-drop-before::before,
+.team-card-drop-y.team-card-drop-after::after,
+.team-card-drop-x.team-card-drop-before::before,
+.team-card-drop-x.team-card-drop-after::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  background: var(--accent);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+.team-card-drop-y.team-card-drop-before::before,
+.team-card-drop-y.team-card-drop-after::after {
+  left: 12px;
+  right: 12px;
+  height: 2px;
+}
+
+.team-card-drop-y.team-card-drop-before::before {
+  top: -9px;
+}
+
+.team-card-drop-y.team-card-drop-after::after {
+  bottom: -9px;
+}
+
+.team-card-drop-x.team-card-drop-before::before,
+.team-card-drop-x.team-card-drop-after::after {
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+}
+
+.team-card-drop-x.team-card-drop-before::before {
+  left: -9px;
+}
+
+.team-card-drop-x.team-card-drop-after::after {
+  right: -9px;
+}

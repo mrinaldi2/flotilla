@@ -45,6 +45,7 @@ export interface ProjectActions {
   readonly onDeleteProject: (projectId: string) => Promise<void>;
   readonly onCreateBot: (projectId: string) => Promise<void>;
   readonly onDeleteBot: (botId: string) => Promise<void>;
+  readonly onReorderBots: (projectId: string, botIds: readonly string[]) => void;
 }
 
 interface ProjectPaneProps extends ProjectActions {
@@ -128,6 +129,7 @@ function Team({ ctx }: { readonly ctx: TabContext }): ReactElement {
       addToast={ctx.addToast}
       onCreateBot={ctx.onCreateBot}
       onDeleteBot={ctx.onDeleteBot}
+      onReorderBots={ctx.onReorderBots}
     />
   );
 }

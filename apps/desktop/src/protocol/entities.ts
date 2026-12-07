@@ -116,6 +116,11 @@ export interface Bot {
    * null or absent while it is on the board, and from older daemons.
    */
   readonly off_board_since?: string | null;
+  /**
+   * Position in the project's roster, chosen by the owner. Absent on daemons
+   * that predate ordering, which list bots by name.
+   */
+  readonly sort_order?: number;
   readonly created_at: string;
 }
 

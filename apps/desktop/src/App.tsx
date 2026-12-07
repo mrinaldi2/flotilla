@@ -123,6 +123,7 @@ export default function App(): ReactElement {
     addToast,
     refreshAll: daemon.refreshAll,
     applyBotUpdate: daemon.applyBotUpdate,
+    applyBotOrder: daemon.applyBotOrder,
     select,
   });
 
@@ -204,6 +205,7 @@ export default function App(): ReactElement {
               onDeleteProject={actions.deleteProject}
               onCreateBot={actions.createBot}
               onDeleteBot={actions.deleteBot}
+              onReorderBots={actions.reorderBots}
               permissions={inbox.permissions}
               onOpenBot={openBot}
               onReply={chat.openOn}

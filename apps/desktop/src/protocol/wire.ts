@@ -20,6 +20,7 @@ const PUSH_TYPES: Readonly<Record<ServerPushType, true>> = {
   bot_state: true,
   message_new: true,
   bot_updated: true,
+  bots_reordered: true,
   project_updated: true,
   workers_updated: true,
   team_updated: true,

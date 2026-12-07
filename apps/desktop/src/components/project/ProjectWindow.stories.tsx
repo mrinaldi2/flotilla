@@ -73,6 +73,7 @@ export const TeamClicks: Story = () => {
             onOpenBot={setOpened}
             onCreateBot={() => {}}
             onDeleteBot={() => {}}
+            onReorderBots={() => {}}
           />
         ) : (
           <p style={{ padding: 16 }}>The {tab} view.</p>

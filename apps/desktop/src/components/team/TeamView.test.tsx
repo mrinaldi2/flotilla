@@ -28,6 +28,7 @@ function renderTeam(onOpenBot = vi.fn<(botId: string) => void>(), canControl = t
       onOpenBot={onOpenBot}
       onCreateBot={vi.fn<() => void>()}
       onDeleteBot={vi.fn<(botId: string) => void>()}
+      onReorderBots={vi.fn<(projectId: string, botIds: readonly string[]) => void>()}
     />,
   );
 }

@@ -11,6 +11,7 @@ export function emptyHandlers(): PushHandlerSets {
     bot_state: new Set(),
     message_new: new Set(),
     bot_updated: new Set(),
+    bots_reordered: new Set(),
     project_updated: new Set(),
     workers_updated: new Set(),
     team_updated: new Set(),
