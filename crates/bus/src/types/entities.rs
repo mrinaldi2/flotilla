@@ -69,6 +69,10 @@ pub struct Bot {
     /// Always on, or on demand (0.23.0). Older daemons omit it: always on.
     #[serde(default)]
     pub presence: BotPresence,
+    /// Position in its project's roster, chosen by the owner. Lower sorts
+    /// first; ties (and daemons that predate ordering) fall back to the name.
+    #[serde(default)]
+    pub sort_order: i64,
     pub created_at: DateTime<Utc>,
 }
 

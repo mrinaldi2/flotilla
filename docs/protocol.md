@@ -202,6 +202,7 @@ Codes: `auth_failed`, `unsupported_version`, `not_found`, `invalid_request`,
 | `set_bot_user_chrome` | `bot_id, enabled` | `bot`: whether the bot may also drive the owner's own Chrome (Claude in Chrome). Off by default; restarts the session. See [bot-browser.md](bot-browser.md) |
 | `update_bot` | `bot_id, name?, description?, instructions?, avatar?` | `bot`; on a stand-in in a linked project, forwarded to its machine |
 | `delete_bot` | `bot_id, reason?` | `ok` — archives the bot; see Semantics. On a stand-in in a linked project, deletes the bot on its machine |
+| `reorder_bots` | `project_id, bot_ids` (array of bot ids) | `bots` — the project's live bots in their new order; requires `control`; see Semantics |
 | `list_bot_revisions` | `bot_id, limit?` | `bot_revisions` |
 | `revert_bot_revision` | `revision_id` | `bot` |
 | `attach` | `bot_id, after_seq?` (number) | `attached` then `term` pushes |
@@ -355,6 +356,7 @@ breaking wire-shape change; v1 clients must upgrade before connecting.
   already showed its own action. `title` and `body` are a notice ready to show.
 - `message_new`: `{ "message": {...} }` — any new bus message visible to the user.
 - `bot_updated`: `{ "bot": {...} }` — a bot was created, edited, or archived. Bots edit themselves unprompted, so clients must not cache identity across this push.
+- `bots_reordered`: `{ "project_id", "bot_ids": [...] }` — the project's roster was rearranged. `bot_ids` lists every live bot in the project in its new order.
 - `project_updated`: `{ "project": {...} }` — a project was created, renamed, archived, or linked or unlinked through a peer. As with `bot_updated`, archival is signalled by `deleted_at` being set rather than by a separate frame.
 - `workers_updated`: `{ "project_id" }` — a project's worker queue changed: a spawn was queued, placed, waits for a new reason, or finished. Clients refetch `list_workers`.
 - `repo_clone`: `{ "project_id", "state": "cloning"|"done"|"failed", "path"?, "error"? }` (0.20.0, `project_repo_clone`) — a `clone_project_repo` clone started, finished (`path`) or failed (`error`). Sent to every connection.
@@ -399,8 +401,9 @@ ProjectLink { "peer_id", "peer_name", "online", "remote_project_id",
 Bot      { "id", "project_id", "name", "description", "avatar", "instructions",
            "state", "state_reason", "unread_count", "workspace_path", "dir_name",
            "created_by_bot_id"?, "user_chrome", "temporary", "presence"?, "deleted_at"?,
-           "created_at" }
+           "sort_order", "created_at" }
            // presence (0.23.0): "always_on" | "on_demand"; absent before it, always on
+           // sort_order: owner-chosen position; absent on daemons that predate ordering, which list by name
 BotRevision { "id", "bot_id", "changed_by", "field", "old_value", "new_value",
            "created_at" }
 Conversation { "id", "project_id", "bot_id", "title" }
@@ -678,6 +681,23 @@ another project could own the same tree.
   on the owner's word: `flotillad cleanup deleted-projects [--yes]` (asked of
   the running daemon, allowed in the app like every owner command) or
   Settings → Storage → Clean up deleted projects.
+
+### Bot order
+
+Each project's bots have an owner-chosen order, shared by every client of the
+daemon. `list_bots` returns live bots by `sort_order`, then by name; daemons
+that predate ordering omit `sort_order` and list by name alone. Upgrading
+numbers existing bots in that name order, so nothing moves.
+
+A new bot, including a linked stand-in, joins the end of its project's roster
+whatever its name. Renaming or archiving a bot never moves the others.
+
+`reorder_bots` (requires `control`) puts `bot_ids` first, in that order. Live
+bots it does not mention keep their relative order after them, so a client
+whose list is a moment stale still lands its change. An id that is unknown or
+archived is refused with `not_found`, one from another project or listed twice
+with `invalid_request`; a refused request changes nothing. On success every
+client receives `bots_reordered`.
 
 ### Deletion is archival
 

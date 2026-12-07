@@ -49,6 +49,7 @@ mod board_tasked;
 mod board_workflow;
 mod board_ws;
 mod bot_commands;
+mod bot_order;
 mod bot_runtime;
 mod bot_target;
 mod branding;

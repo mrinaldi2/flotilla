@@ -72,6 +72,7 @@ mod board_tx;
 mod boards;
 #[cfg(test)]
 mod boards_migration_tests;
+mod bot_order;
 mod bot_runtime;
 mod bots;
 mod card_questions;

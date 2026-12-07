@@ -119,6 +119,7 @@ pub(crate) fn bot_view(app: &AppState, bot: &bus::Bot) -> Value {
         "dir_name": bot.dir_name,
         "created_by_bot_id": bot.created_by_bot_id,
         "deleted_at": bot.deleted_at.map(|t| t.to_rfc3339()),
+        "sort_order": bot.sort_order,
         "created_at": bot.created_at.to_rfc3339()
     })
 }

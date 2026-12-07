@@ -28,6 +28,7 @@ mod item_drafts;
 mod keeper;
 mod meetings;
 mod merge_queue;
+mod order;
 mod owner_actions;
 mod owner_messages;
 mod peers;
@@ -75,6 +76,7 @@ use item_drafts::MIGRATION_ITEM_DRAFTS;
 use keeper::MIGRATION_BOARD_KEEPER;
 use meetings::MIGRATION_MEETINGS;
 use merge_queue::{MIGRATION_MERGE_QUEUE, MIGRATION_PR_MERGE};
+use order::MIGRATION_BOT_ORDER;
 use owner_actions::MIGRATION_OWNER_ACTIONS;
 use owner_messages::{MIGRATION_OWNER_MESSAGES, MIGRATION_TYPED_PROMPTS};
 use peers::{MIGRATION_14, MIGRATION_15, MIGRATION_16};
@@ -182,6 +184,7 @@ pub const MIGRATIONS: &[&str] = &[
     MIGRATION_BOT_PRESENCE,
     MIGRATION_PROJECT_PR_FLOW,
     MIGRATION_PR_BASE_LABEL,
+    MIGRATION_BOT_ORDER,
 ];
 
 #[cfg(test)]

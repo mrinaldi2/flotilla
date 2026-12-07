@@ -120,6 +120,7 @@ impl Conn {
             "list_agent_conversations" => self.list_agent_conversations(&req_id, req),
             "list_agent_conversation" => self.list_agent_conversation(&req_id, req),
             "delete_bot" => self.delete_bot(&req_id, req),
+            "reorder_bots" => self.reorder_bots(&req_id, req),
             "list_bot_revisions" => self.list_bot_revisions(&req_id, req),
             "revert_bot_revision" => self.revert_bot_revision(&req_id, req),
             "attach" => self.attach(&req_id, req),
