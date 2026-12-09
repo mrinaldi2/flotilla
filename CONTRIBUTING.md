@@ -1,6 +1,6 @@
 # Contributing to Flotilla
 
-Report bugs and propose changes through [GitHub issues](https://github.com/ahilles107/gravity/issues).
+Report bugs and propose changes through [GitHub issues](https://github.com/mrinaldi2/flotilla/issues).
 Include the app and daemon versions, operating system, steps to reproduce, and
 expected and actual behavior. Remove tokens, personal paths, and private project
 content from logs and screenshots. See [SECURITY.md](SECURITY.md) for security
@@ -21,6 +21,9 @@ to public issues. Security reports belong in the private channel described in
 
 ## Development setup
 
+Fork [Flotilla](https://github.com/mrinaldi2/flotilla/fork) on GitHub, then
+clone your fork and create a topic branch from `main`.
+
 Use a current stable Rust toolchain, Node.js 22, and pnpm 11. Building the native
 macOS app requires Xcode Command Line Tools. Official binaries target Apple
 Silicon macOS and Windows x64. See
@@ -28,17 +31,19 @@ Silicon macOS and Windows x64. See
 for the visual regression suite.
 
 ```sh
-git clone https://github.com/ahilles107/gravity.git
-cd gravity
+git clone https://github.com/YOUR-USERNAME/flotilla.git
+cd flotilla
+git switch -c my-change
 pnpm --dir apps/desktop install --frozen-lockfile
 pnpm --dir apps/marketing install --frozen-lockfile
 cargo build --workspace
 ./scripts/dev.sh
 ```
 
-Real bots require your own Claude Code installation and authentication. Use
+Real bots require your own installation and authentication for Claude Code or
+Codex CLI, depending on the bot's runtime. Use
 `FLOTILLA_RUNTIME=double ./scripts/dev.sh` to run the deterministic test runtime
-without Claude credentials. Development state stays under `.dev/`.
+without either account. Development state stays under `.dev/`.
 
 Start with the [README](README.md), [architecture](docs/architecture.md), and
 [protocol](docs/protocol.md). Optional telemetry, signing, and hosting configuration
@@ -75,6 +80,10 @@ intentional changes. Do not bypass hooks or checks to make a change pass.
 
 ## Pull requests
 
+For larger changes, open or comment on an issue before coding so maintainers
+can weigh in on the approach. Small documentation fixes can go straight to a
+pull request.
+
 Keep changes focused and preserve strict TypeScript checks. Add tests for changed
 behavior and update documentation where needed. Never commit credentials, local
 configuration, daemon state, or `.context/` files.
@@ -84,3 +93,7 @@ Target `main` and structure the description with **What**, **Why**, and
 **How tested** sections. Link the relevant GitHub issue, list the exact checks
 performed, and call out migrations, compatibility changes, and any checks you
 could not run. Include screenshots for visible UI changes.
+
+GitHub may hold Actions runs from a fork for maintainer approval. If checks
+show **Awaiting approval**, list your local checks in the PR and wait for a
+maintainer to start CI.
