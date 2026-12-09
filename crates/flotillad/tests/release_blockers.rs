@@ -151,12 +151,10 @@ async fn a_release_lists_what_waits_for_the_owner_on_its_work_card_and_items() {
 
     // A bot never reads them: they name other bots' prompts and the owner's
     // questions (ARCH M1).
-    for bot in 0..3 {
-        let got = r.bots[bot]
-            .call("release_get", json!({"release_id": id}))
-            .await;
+    for bot in r.bots.iter_mut().take(3) {
+        let got = bot.call("release_get", json!({"release_id": id})).await;
         assert!(got["release"].get("owner_blockers").is_none(), "{got}");
-        let listed = r.bots[bot].call("release_list", json!({})).await;
+        let listed = bot.call("release_list", json!({})).await;
         for x in listed["releases"].as_array().unwrap() {
             assert!(x.get("owner_blockers").is_none(), "{x}");
         }
