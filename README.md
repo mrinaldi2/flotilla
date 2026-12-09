@@ -280,7 +280,13 @@ What else changes:
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, validation, and pull requests.
+Bug reports, documentation fixes, and code changes are welcome.
+
+1. **Find or open an issue.** Search [Flotilla Issues](https://github.com/mrinaldi2/flotilla/issues) first. For bugs, include the app and daemon versions, your OS, and steps to reproduce. For a larger feature, open an issue to discuss the approach before coding.
+2. **Fork the repo and branch from `main`.** Follow the [development setup](CONTRIBUTING.md#development-setup). You can run the app with the test runtime without signing into Claude Code or Codex.
+3. **Open a focused pull request against `main`.** Link the issue, explain **What**, **Why**, and **How tested**, and include screenshots for visible changes. List the checks you ran and anything you couldn't run. GitHub may ask a maintainer to approve checks from a fork before they start.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup commands and the full checklist.
 
 ## License
 
