@@ -4,14 +4,14 @@
     "x86_64-pc-windows-msvc"
   ],
   "inputs": {
-    "Cargo.lock": "9c24ec34e1defc9855d6748ec07b3206d0d1076349f0bf773486a67e6df93350",
-    "Cargo.toml": "7f6601cbfe0ab524ab425f3f48d3c00773874d8c1b2860a3ece3ac105f287923",
+    "Cargo.lock": "1b868127f5fa21cae246d55cd6ff73feee5ec2125172b41f71fb3519742b6edf",
+    "Cargo.toml": "feee471f1250f07a40a5de3dedfd7048f9b153757637195b47c4ac8fe1921baf",
     "crates/flotillad/Cargo.toml": "76993ab8b9fda68b0f444223773136d316dfb1f9300f120c18378b1a0cc04fc9",
     "crates/bus/Cargo.toml": "5819fe1a3e52f7e68addf67e02f42145ff216cdd1e406fdee53b06df4af938cc",
-    "apps/desktop/src-tauri/Cargo.lock": "dd6d0e177d4bcacba26398a39ed2924f063fa409ad17a0d528cf75a404c63273",
-    "apps/desktop/src-tauri/Cargo.toml": "271320ae9da8975943b93c3270a92edecc1fc5e76738459f0543585dcef4b927",
-    "apps/desktop/src-tauri/tauri.conf.json": "7a8f280b3a0b03b0ead79dc220d35da36e7fce5f5bb6e9689cad102f406309bb",
-    "apps/desktop/package.json": "7e8f0715b6432fb891c8e39c77f9e690d0dcb52a62080cc52a2f1832c251bfa2",
+    "apps/desktop/src-tauri/Cargo.lock": "98554801a2286c93fb1ad2ff235dcee7fdf2430674ea3dde13e5eb6421887422",
+    "apps/desktop/src-tauri/Cargo.toml": "03ab5ff505a4dc6f19ded02b2bf7f7c419cf4cddadc869bc6aedc19ab1529a1a",
+    "apps/desktop/src-tauri/tauri.conf.json": "46c771ae0120e7929eb79ea54252425b89505e833d3691eebca05d85a8f44029",
+    "apps/desktop/package.json": "31d2cf084e8be76d20a4ca3cbdb5cef66136e9f8067b3914b4a5d411942bf23d",
     "apps/desktop/pnpm-lock.yaml": "9e25c16c5f757ecbf56c2e0d5d8460b795abaa422c0497d1cd3c2653893732a2",
     "apps/desktop/vite.config.ts": "676d9f32ac22ce3ccddede20ecf6000ffd062e78bf699b9c031851fc0f5fd49b",
     "apps/marketing/package.json": "6dd271de88fabf9c7cf20389a44415872f5800c65820317e61953b67dccde3be",
@@ -60,8 +60,8 @@
     "third-party/overrides/index.json": "7d1fb16e6984e5d8077696b8caa395c6be08db487ba9c30c2eab559cb724f7bb"
   },
   "outputs": {
-    "third-party/DAEMON_NOTICES.txt": "017bf863a763038dd3140d032e27a7152f8ffb9fd5ef08974a2be2e87aa4b9ca",
-    "third-party/DESKTOP_NOTICES.txt": "88f7cf1611987bcf0c78a4cb29b15bd83a40b4b25724d37fe77e7f3b2bcc8177",
+    "third-party/DAEMON_NOTICES.txt": "36bbdb047f5af15e2bd47d6af5af6ac3a313090d6a6b1f68729fab03285a6e6e",
+    "third-party/DESKTOP_NOTICES.txt": "afb0be2f13f78de0b36bf46c752475c51977d36c19338d17d942974800dad716",
     "apps/marketing/public/THIRD_PARTY_NOTICES.txt": "f9e1ca1d1471053baa6e874130438f03fc2ff76ce441239ff2161d4522b57f0b"
   },
   "packages": [
@@ -14984,19 +14984,19 @@
     {
       "ecosystem": "Rust toolchain",
       "name": "standard-library",
-      "version": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "version": "rustc 1.100.1 (20ddd0171 2026-11-25)",
       "license": "MIT OR Apache-2.0; upstream component exceptions below",
       "components": {
         "daemon": "runtime",
         "desktop": "runtime"
       },
-      "source": "https://static.rust-lang.org/dist/rustc-1.99.1-src.tar.xz",
-      "checksum": "6451598a99e77f07571960f6b21d577399d3a30f33e80cbd2e3a4aae6535d265",
-      "copyright_source": "https://static.rust-lang.org/dist/rustc-1.99.1-aarch64-apple-darwin.tar.xz",
+      "source": "https://static.rust-lang.org/dist/rustc-1.100.1-src.tar.xz",
+      "checksum": "0478d9d8c0e462dfc51bc277c77dab80de8f93d83a39ad8f258bf92e6678a5ad",
+      "copyright_source": "https://static.rust-lang.org/dist/rustc-1.100.1-aarch64-apple-darwin.tar.xz",
       "notices": [
         {
           "path": "COPYRIGHT-library.html",
-          "sha256": "5647be074c8edf7339fd863055923a8fc80bc5610a8d4661ec3b767b9d392c27"
+          "sha256": "626556344c12679d7cab2c1aa2ce80de01937b62c2c88c62f0650a469be18799"
         },
         {
           "path": "licenses/MIT.txt",
