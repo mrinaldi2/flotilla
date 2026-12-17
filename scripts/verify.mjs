@@ -27,7 +27,7 @@ const skillTests = readdirSync(".claude/skills/lib")
 run(process.execPath, ["--test", ...skillTests]);
 const python = windows ? "python.exe" : "python3";
 run(python, ["scripts/notices.py"]);
-run(python, ["-m", "unittest", "discover", "-s", "scripts", "-p", "test_notices.py"]);
+run(python, ["-m", "unittest", "discover", "-s", "scripts", "-p", "test_*.py"]);
 run("cargo", ["fmt", "--all", "--check"]);
 run("cargo", ["clippy", "--workspace", "--all-targets", "--", "-D", "warnings"]);
 run("cargo", ["test", "--workspace", "--all-targets"]);

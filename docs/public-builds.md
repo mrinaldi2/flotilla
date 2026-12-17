@@ -36,9 +36,16 @@ CI uses GitHub-hosted Ubuntu and Apple Silicon macOS runners. The examples in
 on another repository or an existing host fleet.
 
 Source builds have no updater endpoint or signing key and do not produce signed
-updater artifacts. Release workflows build an ad-hoc signed DMG, an unsigned
-Windows installer and a daemon tarball without maintainer secrets. A `v*` tag publishes GitHub release assets;
-manual runs only upload workflow artifacts.
+updater artifacts. A release without the Apple secrets below seals the macOS
+app with an ad-hoc signature and leaves the hardened runtime off. That seal is
+what keeps Gatekeeper from calling the download damaged: with no signing
+identity, Tauri skips bundle signing, the Mach-O stays linker-signed, and
+`CSResourcesFileMapped` in Info.plist has no `CodeResources` to point at. The
+ad-hoc build still has to be confirmed on first open. With the Apple secrets
+set, the app is Developer ID signed and notarized, and the workflow signs,
+notarizes and staples the DMG. The Windows installer is unsigned either way.
+A `v*` tag publishes GitHub release assets; manual runs only upload workflow
+artifacts.
 
 Optional repository configuration:
 

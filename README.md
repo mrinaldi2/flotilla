@@ -126,8 +126,20 @@ validation failures before committing.
 
 ## Install (end users)
 
-Open the release DMG and drag **Flotilla** to Applications. On Windows, run
-the release `x64-setup.exe` installer. The app bundles
+Open the release DMG and drag **Flotilla** to Applications. A notarized Mac
+release opens normally. An ad-hoc signed release (no Apple Developer ID on the
+build) asks you to confirm the first open: right-click or Control-click
+**Flotilla**, choose **Open**, then **Open** again, or use System Settings →
+Privacy & Security → **Open Anyway**. If macOS says the app is damaged and
+should be moved to the Trash, the download was quarantined and the bundle has
+no resource seal — that is the state of releases through 0.24.0. Move Flotilla
+to Applications and clear the flag once:
+
+```sh
+xattr -cr "/Applications/Flotilla.app"
+```
+
+On Windows, run the release `x64-setup.exe` installer. The app bundles
 the daemon as a signed sidecar; on first launch a setup wizard either installs
 it as a launchd user agent on this Mac (one click, no sudo) or attaches to a
 remote daemon with a device token. Headless machines skip the app:
