@@ -81,10 +81,17 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # typecheck, oxfmt, oxlint, vitest and the Vite build — the same gate the
-      # deploy workflow relies on before publishing the Worker.
+      # typecheck, oxfmt, oxlint, vitest and the Vite build. The root-base build
+      # is what local preview and the optional Worker deploy use.
       - name: check
         run: pnpm check
+
+      # GitHub Pages serves the site from /flotilla/. The pages workflow
+      # publishes this configuration.
+      - name: GitHub Pages build
+        run: pnpm exec vite build
+        env:
+          VITE_BASE: /flotilla/
 
   contract:
     name: wire contract (buf)

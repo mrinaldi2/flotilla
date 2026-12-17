@@ -47,7 +47,7 @@ async fn native_terminal_and_bus_share_history_without_consuming_a_draft() {
     let root = tempfile::tempdir().unwrap();
     let spec = spec(root.path());
     let mut started = NativeCodexAdapter.start(&spec).unwrap();
-    tokio::time::timeout(Duration::from_secs(5), async {
+    tokio::time::timeout(Duration::from_secs(20), async {
         loop {
             match started.events.recv().await.unwrap() {
                 SessionEvent::Output(bytes)
@@ -89,7 +89,7 @@ async fn native_terminal_and_bus_share_history_without_consuming_a_draft() {
         .iter()
         .any(|v| v["id"] == "approval-1" && v["result"]["decision"] == "decline"));
     started.session.send_input(b"/exit\r").unwrap();
-    tokio::time::timeout(Duration::from_secs(5), async {
+    tokio::time::timeout(Duration::from_secs(20), async {
         loop {
             if let Some(SessionEvent::Exited { .. }) = started.events.recv().await {
                 break;
@@ -115,7 +115,9 @@ fn log(root: &Path) -> Vec<Value> {
 }
 
 async fn hook(started: &mut StartedSession, name: &str) {
-    tokio::time::timeout(Duration::from_secs(5), async {
+    // The fixture answers at once, but this file runs inside the full
+    // integration suite. Five seconds has timed out on a loaded runner.
+    tokio::time::timeout(Duration::from_secs(20), async {
         loop {
             match started.events.recv().await.unwrap() {
                 SessionEvent::Lifecycle { event, .. } if event == name => break,
@@ -179,7 +181,7 @@ async fn approvals_are_explicit_and_interruption_never_reports_success() {
     started.session.send_input(b"\x03").unwrap();
     hook(&mut started, "TurnInterrupted").await;
     started.session.deliver("crash").unwrap().unwrap();
-    tokio::time::timeout(Duration::from_secs(5), async {
+    tokio::time::timeout(Duration::from_secs(20), async {
         loop {
             if let SessionEvent::Exited { code } = started.events.recv().await.unwrap() {
                 assert_eq!(code, Some(7));
@@ -193,7 +195,7 @@ async fn approvals_are_explicit_and_interruption_never_reports_success() {
 
 /// The next permission request the session raises, and its key.
 async fn permission(started: &mut StartedSession) -> (u64, String, Value) {
-    tokio::time::timeout(Duration::from_secs(5), async {
+    tokio::time::timeout(Duration::from_secs(20), async {
         loop {
             if let SessionEvent::Permission { key, tool, input } =
                 started.events.recv().await.unwrap()
@@ -232,7 +234,7 @@ async fn an_approval_answered_in_the_terminal_withdraws_its_card() {
     started.session.deliver("approval").unwrap().unwrap();
     let (key, _, _) = permission(&mut started).await;
     started.session.send_input(b"/deny 1\r").unwrap();
-    tokio::time::timeout(Duration::from_secs(5), async {
+    tokio::time::timeout(Duration::from_secs(20), async {
         loop {
             if let SessionEvent::PermissionGone { key: gone } = started.events.recv().await.unwrap()
             {

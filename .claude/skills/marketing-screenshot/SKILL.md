@@ -25,7 +25,7 @@ Keep shell tracing off when loading credentials.
 
 ```bash
 umask 077
-SHOT_DIR=$(mktemp -d "${TMPDIR:-/tmp}/gravity-shot.XXXXXX")
+SHOT_DIR=$(mktemp -d "${TMPDIR:-/tmp}/flotilla-shot.XXXXXX")
 SHOT_DIR=$(cd "$SHOT_DIR" && pwd -P)  # canonical paths also avoid transcript aliases
 export FLOTILLA_HOME="$SHOT_DIR/daemon"
 export FLOTILLA_WS=ws://127.0.0.1:49888/ws
@@ -58,7 +58,7 @@ environment, not a command argument or a pasted browser-tool call:
 export VITE_FLOTILLA_DEV_PORT=49888
 export VITE_FLOTILLA_DEV_TOKEN="$(cat "$FLOTILLA_HOME/secrets/client.token")"
 (cd apps/desktop && env -u CONDUCTOR_PORT pnpm tauri dev \
-  --config '{"identifier":"build.getgravity.screenshot","build":{"devUrl":"http://localhost:1420"}}')
+  --config '{"identifier":"build.flotilla.screenshot","build":{"devUrl":"http://localhost:1420"}}')
 ```
 
 The separate app identifier separates screenshot app storage from the official

@@ -52,6 +52,11 @@ run("pnpm", ["--dir", "apps/desktop", "proto:check"]);
 run(process.execPath, [join("scripts", "buf-breaking.mjs"), "origin/main"]);
 run("pnpm", ["--dir", "apps/desktop", "build"]);
 run("pnpm", ["--dir", "apps/marketing", "check"]);
+// GitHub Pages publishes the same site from /flotilla/.
+run("pnpm", ["--dir", "apps/marketing", "exec", "vite", "build"], {
+  ...process.env,
+  VITE_BASE: "/flotilla/",
+});
 if (windows) {
   run("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "scripts/prepare-sidecar.ps1"]);
 } else {

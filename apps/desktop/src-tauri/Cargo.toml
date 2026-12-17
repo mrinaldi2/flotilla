@@ -3,6 +3,8 @@ name = "flotilla-desktop"
 version = "0.24.0"
 description = "Flotilla desktop client"
 license = "MIT"
+homepage = "https://mrinaldi2.github.io/flotilla/"
+repository = "https://github.com/mrinaldi2/flotilla"
 edition = "2021"
 
 # Keep this crate out of the repository root Cargo workspace.

@@ -2,7 +2,14 @@
   "name": "flotilla-desktop",
   "version": "0.24.0",
   "private": true,
+  "description": "Flotilla desktop client",
+  "homepage": "https://mrinaldi2.github.io/flotilla/",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mrinaldi2/flotilla.git",
+    "directory": "apps/desktop"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",

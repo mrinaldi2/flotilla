@@ -3,6 +3,8 @@ name = "flotillad"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+homepage.workspace = true
+repository.workspace = true
 # One integration-test program (tests/main.rs) instead of one per file.
 autotests = false
 

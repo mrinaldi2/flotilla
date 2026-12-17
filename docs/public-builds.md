@@ -68,9 +68,10 @@ launchd labels.
 
 Tagged releases publish the signed macOS updater archive, DMG, Windows
 installer and its updater signature, daemon archive and `latest.json` on
-GitHub Releases. New official builds check
-`https://github.com/ahilles107/gravity/releases/latest/download/latest.json`.
-The workflow uses its own repository name for forks. It uploads all assets to a
+GitHub Releases. New official builds check this repository's manifest at
+`https://github.com/mrinaldi2/flotilla/releases/latest/download/latest.json`.
+The release workflow substitutes the repository it runs in, so a fork checks
+its own releases. It uploads all assets to a
 draft release before marking it published/latest, so clients cannot discover a
 manifest before its artifacts are available. Manual dry runs do not publish.
 
@@ -85,9 +86,12 @@ See [the bridge deployment and rollback procedure](../apps/marketing/README.md#l
 
 ### Marketing site
 
-The marketing site is an optional deployment. Configure its download manifest
-and hosting as described in `apps/marketing/README.md`. Review canonical URLs,
-imagery, and branding before distributing a fork.
+`apps/marketing` is the public homepage. The `pages` workflow publishes it to
+GitHub Pages at `https://mrinaldi2.github.io/flotilla/` after a maintainer
+enables Pages with the GitHub Actions source. Download buttons link to GitHub
+Releases. A Cloudflare Worker deploy remains optional for `/download/latest`
+and is described in `apps/marketing/README.md`. Review canonical URLs, imagery,
+and branding before distributing a fork.
 
 ## Secret scanning before publication
 

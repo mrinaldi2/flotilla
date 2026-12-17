@@ -718,7 +718,7 @@ export type PullRequest = Message<"flotilla.pr.v1.PullRequest"> & {
   filesChanged: number;
 
   /**
-   * The repository, "owner/name" (e.g. "mrinaldi2/gravity_os"): a project's
+   * The repository, "owner/name" (e.g. "mrinaldi2/flotilla-ios"): a project's
    * board can span several; numbers stay per project.
    *
    * @generated from field: string repo = 34;

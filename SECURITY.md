@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Use [GitHub private vulnerability reporting](https://github.com/ahilles107/gravity/security/advisories/new)
+Use [GitHub private vulnerability reporting](https://github.com/mrinaldi2/flotilla/security/advisories/new)
 to report a suspected vulnerability privately to the repository maintainers.
 Do not open a public issue containing exploit details or credentials.
 
