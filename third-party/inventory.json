@@ -16,7 +16,7 @@
     "apps/desktop/vite.config.ts": "676d9f32ac22ce3ccddede20ecf6000ffd062e78bf699b9c031851fc0f5fd49b",
     "apps/marketing/package.json": "676cab1d0298aa91dbf3e8e5e3fd373f4d61d7053b581714b574bcea359f7361",
     "apps/marketing/pnpm-lock.yaml": "8bac14609a15069e41ebb8c00a9a53075dc1c66cd6fd351fc39dd7b1b1d4e759",
-    "apps/marketing/src/main.ts": "6a2a0518500b2b0292c74f52a97df6653b7e3dfd4e99c9387a1ec923fd6622e0",
+    "apps/marketing/src/main.ts": "189e16b55d5ec57e14acc5d5eab46a30697f9b5d40a95c53a0e99891b12732b8",
     "apps/marketing/src/worker.ts": "45d914d38c7ca04864ed03053743d109bf060dc405a43c68224eb49d58374f02",
     "apps/marketing/src/updater-proxy.ts": "dab85e2ee80a41a86eac315372627fcc5d49c844c3ea6b2d93e4127d6dd6f949",
     "apps/marketing/src/updater-bridge.ts": "9e2cd3920e4fba8444561f2f7393fe6bca641bba528fca3051ac152d28e9e72a",

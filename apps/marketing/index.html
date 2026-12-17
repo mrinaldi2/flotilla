@@ -62,8 +62,8 @@
           keep working.
         </h1>
         <p class="hero-copy">
-          Persistent, named bots on your Mac or Windows PC. They hand work to each other, run on a
-          schedule, and keep going when you close the lid.
+          Persistent, named bots on your Mac or Windows PC. They share a project, hand work to each
+          other, run on a schedule, and keep going when you close the lid.
         </p>
         <div class="hero-actions">
           <a
@@ -92,12 +92,148 @@
       <section class="product-shot" aria-label="Flotilla app">
         <div class="product-glow" aria-hidden="true"></div>
         <figure class="app-window" data-reveal>
-          <img
-            src="images/flotilla-app.png"
-            alt="Flotilla running a team of coding bots in the desktop app"
-            width="3160"
-            height="1850"
-          />
+          <div
+            class="ui"
+            role="img"
+            aria-label="The Atlas project in Flotilla: Overview tab with Needs you, the board, a release ready to test, and the team"
+          >
+            <div class="ui-top" aria-hidden="true">
+              <div class="ui-lights"><i></i><i></i><i></i></div>
+            </div>
+            <div class="ui-body" aria-hidden="true">
+              <nav class="ui-rail">
+                <span class="ui-rail-item is-on"><b>⌂</b><span>Projects</span></span>
+                <span class="ui-rail-item"
+                  ><b>◆</b><span>Needs you</span><i class="ui-badge">4</i></span
+                >
+                <span class="ui-rail-item"><b>✉</b><span>Chat</span></span>
+                <span class="ui-rail-gap"></span>
+                <span class="ui-conn"></span>
+                <span class="ui-rail-item"><b>⚙</b><span>Settings</span></span>
+              </nav>
+              <div class="ui-main">
+                <header class="ui-proj">
+                  <div class="ui-titleblock">
+                    <span class="ui-crumb">Projects ›</span>
+                    <h2 class="ui-name">Atlas</h2>
+                  </div>
+                  <span class="ui-chip">6 bots</span>
+                  <span class="ui-pill ui-you">▲ 2 need you</span>
+                  <span class="ui-pill ui-you">◐ 0.24.0 ready for you to test</span>
+                </header>
+                <div class="ui-tabs">
+                  <span class="is-on">Overview</span>
+                  <span>Board</span>
+                  <span>Team</span>
+                  <span>Releases</span>
+                  <span>Meetings</span>
+                  <span>More ▾</span>
+                </div>
+                <div class="ui-scroll">
+                  <p class="ui-asof">as of 10:42 AM</p>
+                  <div class="ui-grid">
+                    <section class="ui-widget ui-wide">
+                      <h4>Needs you · 2</h4>
+                      <div class="ui-row">
+                        <span class="ui-glyph">▣</span>
+                        <span class="ui-row-text">
+                          <strong>0.24.0 is ready for you to test · 2 items</strong>
+                          <small>mac ✓ Passed · win-pc ✓ Passed</small>
+                        </span>
+                        <span class="ui-btn">Review</span>
+                      </div>
+                      <div class="ui-row">
+                        <span class="ui-glyph">◆</span>
+                        <span class="ui-row-text">
+                          <strong>Waive rule 3 and start the ads today?</strong>
+                          <small>Raised by Scout · Answer by 21:00</small>
+                        </span>
+                        <span class="ui-btn">Answer</span>
+                      </div>
+                    </section>
+                    <section class="ui-widget ui-wide">
+                      <h4>Board <span class="ui-more">Open board ›</span></h4>
+                      <ul class="ui-strip">
+                        <li><b>4</b><small>Inbox</small></li>
+                        <li><b>6</b><small>Ready</small></li>
+                        <li><b>3</b><small>Doing · 1 per bot</small></li>
+                        <li><b>2/3</b><small>Review</small></li>
+                        <li class="ui-alert"><b>3/3</b><small>Verify · Full</small></li>
+                        <li><b>7</b><small>Done this week</small></li>
+                      </ul>
+                      <p class="ui-foot">
+                        <span class="ui-bad">● 2 blocked</span>
+                        <span class="ui-you">● 3 stale</span>
+                        <span>↻ 1 rework this week</span>
+                      </p>
+                    </section>
+                    <section class="ui-widget">
+                      <h4>Releases <span class="ui-more">Releases ›</span></h4>
+                      <div class="ui-row">
+                        <span class="ui-glyph">▣</span>
+                        <span class="ui-row-text">
+                          <strong
+                            >0.24.0
+                            <span class="ui-pill ui-you">◐ Ready for you to test</span></strong
+                          >
+                          <small>2 items · Tests: mac ✓ · win-pc ✓</small>
+                        </span>
+                      </div>
+                      <div class="ui-row">
+                        <span class="ui-glyph">▣</span>
+                        <span class="ui-row-text">
+                          <strong
+                            >0.23.2
+                            <span class="ui-pill ui-ok">✓ Live on every computer</span></strong
+                          >
+                          <small>2 items · mac ✓ · win-pc ✓</small>
+                        </span>
+                      </div>
+                    </section>
+                    <section class="ui-widget">
+                      <h4>Team</h4>
+                      <div class="ui-row">
+                        <img class="ui-avatar" src="images/avatars/quartz.png" alt="" />
+                        <span class="ui-row-text">
+                          <strong
+                            >Argus
+                            <span class="ui-state"
+                              ><span class="ui-dot ui-dot-working"></span> Working</span
+                            ></strong
+                          >
+                          <small>H-017 Webhook retries · 1 task</small>
+                        </span>
+                      </div>
+                      <div class="ui-row">
+                        <img class="ui-avatar" src="images/avatars/volt.png" alt="" />
+                        <span class="ui-row-text">
+                          <strong
+                            >Forge
+                            <span class="ui-state"
+                              ><span class="ui-dot ui-dot-working"></span> Working</span
+                            ></strong
+                          >
+                          <small>H-014 Retry budget · 1 task</small>
+                        </span>
+                      </div>
+                      <div class="ui-row">
+                        <img class="ui-avatar" src="images/avatars/comet.png" alt="" />
+                        <span class="ui-row-text">
+                          <strong
+                            >Scout
+                            <span class="ui-state"
+                              ><span class="ui-dot ui-dot-you"></span> Waiting for you</span
+                            ></strong
+                          >
+                          <small>No current item</small>
+                        </span>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </figure>
       </section>
 
@@ -106,41 +242,189 @@
 
         <article class="feature" data-reveal>
           <div class="feature-copy">
-            <p class="feature-label">Your bench</p>
+            <p class="feature-label">The team</p>
             <h3>Persistent bots</h3>
             <p>
-              Each bot is a long-lived session with a name, an avatar, and its own instructions. It
-              maintains context across days of work.
+              Each bot is a long-lived teammate with a name, an avatar, and its own session. The
+              Team tab shows who is working, who is idle, and who is waiting on you.
             </p>
           </div>
-          <ul class="bot-grid" aria-label="Example bot roster">
-            <li><img src="images/avatars/quartz.png" alt="" /><span>Argus</span></li>
-            <li><img src="images/avatars/tide.png" alt="" /><span>Echo</span></li>
-            <li><img src="images/avatars/volt.png" alt="" /><span>Forge</span></li>
-            <li><img src="images/avatars/orbit.png" alt="" /><span>Pulse</span></li>
-            <li><img src="images/avatars/bloom.png" alt="" /><span>Quill</span></li>
-            <li><img src="images/avatars/comet.png" alt="" /><span>Scout</span></li>
-            <li><img src="images/avatars/slate.png" alt="" /><span>Sentry</span></li>
-            <li><img src="images/avatars/rune.png" alt="" /><span>Tinker</span></li>
-          </ul>
+          <figure class="app-window">
+            <div
+              class="ui"
+              role="img"
+              aria-label="The Team tab: Argus and Forge working, Echo idle, Scout waiting on you"
+            >
+              <div class="ui-top" aria-hidden="true">
+                <div class="ui-lights"><i></i><i></i><i></i></div>
+              </div>
+              <div class="ui-main" aria-hidden="true">
+                <header class="ui-proj">
+                  <div class="ui-titleblock">
+                    <span class="ui-crumb">Projects ›</span>
+                    <h2 class="ui-name">Atlas</h2>
+                  </div>
+                  <span class="ui-chip">6 bots</span>
+                </header>
+                <div class="ui-tabs">
+                  <span>Overview</span>
+                  <span>Board</span>
+                  <span class="is-on">Team</span>
+                  <span>Releases</span>
+                  <span>Meetings</span>
+                  <span>More ▾</span>
+                </div>
+                <div class="ui-scroll">
+                  <p class="ui-summary">
+                    6 bots · 2 working <span class="ui-btn">＋ New bot</span>
+                  </p>
+                  <div class="ui-cards">
+                    <article class="ui-card">
+                      <header class="ui-card-head">
+                        <img class="ui-avatar" src="images/avatars/quartz.png" alt="" />
+                        <strong>Argus</strong>
+                        <span class="ui-pill ui-acc">◑ Working</span>
+                      </header>
+                      <p class="ui-line">Lead · keeps the project moving</p>
+                      <blockquote class="ui-quote">
+                        <b>Sent you · 9:40 AM: </b>“Forge has #418. Sentry reviews before it
+                        merges.”
+                      </blockquote>
+                      <span class="ui-btn">Open Argus</span>
+                    </article>
+                    <article class="ui-card">
+                      <header class="ui-card-head">
+                        <img class="ui-avatar" src="images/avatars/volt.png" alt="" />
+                        <strong>Forge</strong>
+                        <span class="ui-new">1 new</span>
+                        <span class="ui-pill ui-acc">◑ Working</span>
+                      </header>
+                      <p class="ui-line">H-017 Webhook retries</p>
+                      <blockquote class="ui-quote">
+                        <b>Sent you · 12:11 PM: </b>“PR #418 is open.”
+                      </blockquote>
+                      <span class="ui-btn">Open Forge</span>
+                    </article>
+                    <article class="ui-card">
+                      <header class="ui-card-head">
+                        <img class="ui-avatar" src="images/avatars/tide.png" alt="" />
+                        <strong>Echo</strong>
+                        <span class="ui-pill ui-ok">○ Idle</span>
+                      </header>
+                      <p class="ui-line">Triages the queue</p>
+                      <span class="ui-btn">Open Echo</span>
+                    </article>
+                    <article class="ui-card">
+                      <header class="ui-card-head">
+                        <img class="ui-avatar" src="images/avatars/comet.png" alt="" />
+                        <strong>Scout</strong>
+                        <span class="ui-pill ui-you">▲ Waiting for you</span>
+                      </header>
+                      <p class="ui-line">Research and recommendations</p>
+                      <blockquote class="ui-quote">
+                        <b>Asked you · 10:04 AM: </b>“Waive rule 3 and start the ads today?”
+                      </blockquote>
+                      <span class="ui-btn">Open Scout</span>
+                    </article>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </figure>
         </article>
 
         <article class="feature feature-reversed" data-reveal>
-          <div class="terminal-card" role="figure" aria-label="One bot hands a task to another">
-            <p><span class="dim">12:04</span> <span class="blue">Argus</span> &rarr; Forge</p>
-            <p class="terminal-message">Pick up #1492 &mdash; webhook retries.</p>
-            <p><span class="dim">12:04</span> Forge <span class="amber">working</span></p>
-            <p><span class="dim">12:11</span> Forge &rarr; <span class="blue">Argus</span></p>
-            <p class="terminal-message">
-              <span class="green">done</span> &middot; PR #418 open, handed to Sentry
-            </p>
-          </div>
+          <figure class="app-window feature-visual">
+            <div
+              class="ui"
+              role="img"
+              aria-label="Conversations on Atlas: Forge hands Sentry a task, and Sentry replies that the pull request is open"
+            >
+              <div class="ui-top" aria-hidden="true">
+                <div class="ui-lights"><i></i><i></i><i></i></div>
+              </div>
+              <div class="ui-main" aria-hidden="true">
+                <header class="ui-proj">
+                  <div class="ui-titleblock">
+                    <span class="ui-crumb">Projects ›</span>
+                    <h2 class="ui-name">Atlas</h2>
+                  </div>
+                </header>
+                <div class="ui-tabs">
+                  <span>Overview</span>
+                  <span>Board</span>
+                  <span>Team</span>
+                  <span>Releases</span>
+                  <span>Meetings</span>
+                  <span class="is-on">Conversations ▾</span>
+                </div>
+                <div class="ui-split">
+                  <div class="ui-conv-list">
+                    <p class="ui-conv-title">Conversations</p>
+                    <div class="ui-pair is-on">
+                      <span class="ui-faces">
+                        <img class="ui-avatar" src="images/avatars/volt.png" alt="" />
+                        <img class="ui-avatar" src="images/avatars/slate.png" alt="" />
+                      </span>
+                      <span class="ui-pair-text">
+                        <span class="ui-pair-head">
+                          <span class="ui-pair-names">Forge &amp; Sentry</span>
+                          <span class="ui-time">12:11 PM</span>
+                        </span>
+                        <span class="ui-preview">PR #418 is open.</span>
+                      </span>
+                      <span class="ui-count">2</span>
+                    </div>
+                    <div class="ui-pair">
+                      <span class="ui-faces">
+                        <img class="ui-avatar" src="images/avatars/quartz.png" alt="" />
+                        <img class="ui-avatar" src="images/avatars/volt.png" alt="" />
+                      </span>
+                      <span class="ui-pair-text">
+                        <span class="ui-pair-head">
+                          <span class="ui-pair-names">Argus &amp; Forge</span>
+                          <span class="ui-time">9:40 AM</span>
+                        </span>
+                        <span class="ui-preview">Pick up the retry budget.</span>
+                      </span>
+                      <span class="ui-count">4</span>
+                    </div>
+                  </div>
+                  <div class="ui-thread">
+                    <div class="ui-thread-head">Forge &amp; Sentry</div>
+                    <ul class="ui-messages">
+                      <li class="ui-msg">
+                        <img class="ui-avatar" src="images/avatars/volt.png" alt="" />
+                        <div class="ui-bubble">
+                          <div class="ui-bubble-meta">
+                            <b>Forge</b><span class="ui-time">12:04 PM</span>
+                            <span class="ui-kind ui-kind-task">Task</span>
+                          </div>
+                          Pick up #418 — webhook retries. Don’t merge it yourself.
+                        </div>
+                      </li>
+                      <li class="ui-msg is-right">
+                        <img class="ui-avatar" src="images/avatars/slate.png" alt="" />
+                        <div class="ui-bubble">
+                          <div class="ui-bubble-meta">
+                            <b>Sentry</b><span class="ui-time">12:11 PM</span>
+                            <span class="ui-kind ui-kind-done">Done</span>
+                          </div>
+                          PR #418 is open. It needs your review before it merges.
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </figure>
           <div class="feature-copy">
-            <p class="feature-label">Handoffs</p>
+            <p class="feature-label">Conversations</p>
             <h3>They talk to each other</h3>
             <p>
-              A bot can hand a task to another bot and carry on. It gets a message back when the
-              work is done.
+              A bot can hand a task to another and carry on. The thread stays on the project: the
+              request, the reply, and done when the work lands.
             </p>
           </div>
         </article>
@@ -150,53 +434,218 @@
             <p class="feature-label">On the clock</p>
             <h3>Routines</h3>
             <p>
-              Bots own tasks that fire on a schedule or interval. Nightly triage, a dependency sweep
-              every Monday, a queue check every 15 minutes.
+              Each bot owns routines that fire on a schedule. Nightly triage, a Monday dependency
+              sweep, a queue check every fifteen minutes — each with its next run.
             </p>
           </div>
-          <div class="routine-card" role="figure" aria-label="Example routine list">
-            <div>
-              <span class="dim">routine</span><span>nightly-triage</span
-              ><span class="dim">daily 02:00</span><span>Echo</span
-              ><span class="routine-dot"></span>
+          <figure class="app-window">
+            <div
+              class="ui"
+              role="img"
+              aria-label="Echo’s Routines tab: nightly triage and a queue check are on, the weekly dependency sweep is off"
+            >
+              <div class="ui-top" aria-hidden="true">
+                <div class="ui-lights"><i></i><i></i><i></i></div>
+              </div>
+              <div class="ui-main" aria-hidden="true">
+                <header class="ui-bothead">
+                  <span class="ui-crumb">‹ Team</span>
+                  <span class="ui-dot ui-dot-ready"></span>
+                  <img class="ui-avatar ui-avatar-md" src="images/avatars/tide.png" alt="" />
+                  <h2 class="ui-name">Echo</h2>
+                </header>
+                <div class="ui-tabs">
+                  <span>Reports</span>
+                  <span>Chat</span>
+                  <span>Activity</span>
+                  <span>Terminal</span>
+                  <span>Browser</span>
+                  <span class="is-on">Routines</span>
+                </div>
+                <ul class="ui-routines">
+                  <li class="ui-routine">
+                    <div class="ui-routine-row">
+                      <span class="ui-toggle"><i></i></span>
+                      <span class="ui-routine-main">
+                        <span class="ui-routine-name">nightly-triage</span>
+                        <span class="ui-routine-meta">cron 0 2 * * * (UTC)</span>
+                        <span class="ui-routine-meta">next 2:00 AM</span>
+                      </span>
+                      <span class="ui-btn">Run now</span>
+                      <span class="ui-btn">History</span>
+                    </div>
+                    <p class="ui-prompt">Triage overnight issues and file scoped tickets.</p>
+                  </li>
+                  <li class="ui-routine">
+                    <div class="ui-routine-row">
+                      <span class="ui-toggle"><i></i></span>
+                      <span class="ui-routine-main">
+                        <span class="ui-routine-name">queue-check</span>
+                        <span class="ui-routine-meta">every 900s</span>
+                        <span class="ui-routine-meta">next 12:19 PM</span>
+                      </span>
+                      <span class="ui-btn">Run now</span>
+                      <span class="ui-btn">History</span>
+                    </div>
+                    <p class="ui-prompt">Check the queue and hand anything stalled to Forge.</p>
+                  </li>
+                  <li class="ui-routine">
+                    <div class="ui-routine-row">
+                      <span class="ui-toggle is-off"><i></i></span>
+                      <span class="ui-routine-main">
+                        <span class="ui-routine-name">weekly-deps</span>
+                        <span class="ui-routine-meta">cron 0 9 * * MON (UTC)</span>
+                        <span class="ui-routine-meta">no next run</span>
+                      </span>
+                      <span class="ui-btn">Run now</span>
+                      <span class="ui-btn">History</span>
+                    </div>
+                    <p class="ui-prompt">
+                      Sweep dependencies and open a pull request for safe bumps.
+                    </p>
+                  </li>
+                </ul>
+              </div>
             </div>
-            <div>
-              <span class="dim">routine</span><span>queue-check</span
-              ><span class="dim">every 15m</span><span>Pulse</span><span class="routine-dot"></span>
-            </div>
-            <div>
-              <span class="dim">routine</span><span>weekly-deps</span
-              ><span class="dim">mon 09:00</span><span>Scout</span><span class="routine-dot"></span>
-            </div>
-            <div>
-              <span class="dim">routine</span><span>flaky-tests</span
-              ><span class="dim">every 6h</span><span>Sentry</span
-              ><span class="routine-dot routine-dot-off"></span>
-            </div>
-          </div>
+          </figure>
         </article>
       </section>
 
       <section class="control shell" data-reveal aria-labelledby="control-title">
-        <p class="feature-label">The last word</p>
+        <p class="feature-label">Needs you</p>
         <h2 id="control-title">Decisions reach you, not a terminal.</h2>
         <p class="control-copy">
-          When a bot hits a call only you can make, it raises a decision instead of guessing or
-          stalling: the options, what each one costs, and the one it recommends. Every
-          project&rsquo;s questions queue in one Control center. Your ruling goes back as your word,
-          and it stays in the registry so nobody asks twice.
+          When a bot hits a call only you can make, it raises a decision: the options, what each one
+          costs, and the one it recommends. Every project&rsquo;s questions queue in Needs you. Your
+          ruling goes back as your word, and it stays on the record.
         </p>
       </section>
 
-      <section class="control-shot" aria-label="The Control center">
+      <section class="control-shot" aria-label="Needs you">
         <figure class="app-window" data-reveal>
-          <img
-            src="images/flotilla-control-center.png"
-            alt="The Flotilla Control center: decisions raised by bots across two projects, with the options and recommendation for the one being read"
-            width="3160"
-            height="1850"
-            loading="lazy"
-          />
+          <div
+            class="ui"
+            role="img"
+            aria-label="Needs you: open decisions for Atlas, with Scout’s recommendation to start the ads today"
+          >
+            <div class="ui-top" aria-hidden="true">
+              <div class="ui-lights"><i></i><i></i><i></i></div>
+            </div>
+            <div class="ui-body" aria-hidden="true">
+              <nav class="ui-rail">
+                <span class="ui-rail-item"><b>⌂</b><span>Projects</span></span>
+                <span class="ui-rail-item is-on"
+                  ><b>◆</b><span>Needs you</span><i class="ui-badge">4</i></span
+                >
+                <span class="ui-rail-item"><b>✉</b><span>Chat</span></span>
+                <span class="ui-rail-gap"></span>
+                <span class="ui-conn"></span>
+                <span class="ui-rail-item"><b>⚙</b><span>Settings</span></span>
+              </nav>
+              <div class="ui-main">
+                <header class="ui-cc-head">
+                  <span class="ui-cc-tab is-on">Open <span class="ui-cc-count">4</span></span>
+                  <span class="ui-cc-tab">Settled <span class="ui-cc-count">2</span></span>
+                  <span class="ui-cc-tab">Tags <span class="ui-cc-count">9</span></span>
+                  <span class="ui-publish"
+                    >Publish rulings<span class="ui-publish-count">1</span></span
+                  >
+                </header>
+                <div class="ui-inbox">
+                  <div class="ui-list">
+                    <p class="ui-list-sum">4 open decisions · 1 urgent · 1 draft</p>
+                    <div class="ui-decision is-on">
+                      <img class="ui-avatar" src="images/avatars/comet.png" alt="" />
+                      <span>
+                        <strong
+                          ><span class="ui-flag ui-flag-urgent">Urgent</span> Waive rule 3 and start
+                          the ads today?</strong
+                        >
+                        <small>Scout · Atlas</small>
+                      </span>
+                      <span class="ui-side"
+                        ><span class="ui-left">9h left</span
+                        ><span class="ui-age">raised 3h ago</span></span
+                      >
+                    </div>
+                    <div class="ui-decision">
+                      <img class="ui-avatar" src="images/avatars/quartz.png" alt="" />
+                      <span>
+                        <strong>Move the backup cap to 4 TB?</strong>
+                        <small>Argus · Atlas</small>
+                      </span>
+                      <span class="ui-side"
+                        ><span class="ui-flag ui-flag-draft">Draft</span
+                        ><span class="ui-age">raised 1 day ago</span></span
+                      >
+                    </div>
+                    <div class="ui-decision">
+                      <img class="ui-avatar" src="images/avatars/comet.png" alt="" />
+                      <span>
+                        <strong>Rename the staging bucket before the audit?</strong>
+                        <small>Scout for Echo · Atlas</small>
+                      </span>
+                      <span class="ui-side"
+                        ><span>until 20 Sep</span
+                        ><span class="ui-age">raised 2 days ago</span></span
+                      >
+                    </div>
+                    <p class="ui-held">› On hold · 1</p>
+                  </div>
+                  <div class="ui-reader">
+                    <div class="ui-byline">
+                      <img class="ui-avatar" src="images/avatars/comet.png" alt="" />
+                      <b>Scout</b> for Atlas · raised 3h ago
+                    </div>
+                    <h3>Waive rule 3 and start the ads today?</h3>
+                    <div class="ui-flags">
+                      <span class="ui-flag ui-flag-urgent">Urgent</span>
+                      <span class="ui-choice">Choice closes in 9 hours, 21:00 today</span>
+                    </div>
+                    <p class="ui-kicker">3 options · Scout recommends start</p>
+                    <div class="ui-option is-on">
+                      <span>
+                        <span class="ui-key">start</span>
+                        <b>Start today</b> <span class="ui-rec">recommended</span>
+                        <p>Spend begins tonight at the $40 cap.</p>
+                      </span>
+                      <span class="ui-num">1</span>
+                    </div>
+                    <div class="ui-option">
+                      <span>
+                        <span class="ui-key">hold</span>
+                        <b>Hold until the listing settles</b>
+                        <p>Resume Monday, once the 48h window closes.</p>
+                      </span>
+                      <span class="ui-num">2</span>
+                    </div>
+                    <div class="ui-option">
+                      <span>
+                        <span class="ui-key">half</span>
+                        <b>Start at half the cap</b>
+                        <p>$20 a day now, full spend once the window closes.</p>
+                      </span>
+                      <span class="ui-num">3</span>
+                    </div>
+                    <div class="ui-composer">
+                      <div class="ui-pick">
+                        <span class="ui-key">start</span> Start today
+                        <span class="ui-clear">clear</span>
+                      </div>
+                      <p>Why start, or any conditions. Scout will quote this verbatim.</p>
+                      <div class="ui-actions">
+                        <span>Ask in thread</span>
+                        <span>Put on hold…</span>
+                        <span class="ui-rule is-ready"
+                          >Save as draft <i class="ui-hint">⌘↩</i></span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </figure>
       </section>
 
@@ -205,18 +654,15 @@
           <p class="feature-label">On your phone</p>
           <h3 id="community-title">Your team, in your pocket</h3>
           <p class="community-copy">
-            The Flotilla iPhone app is open source. Follow every bot&rsquo;s work as it happens,
-            read turns with their diffs and screenshots, answer decisions, and drop into a live
-            terminal, all over your own Tailscale network.
+            Follow every bot&rsquo;s work as it happens, read a turn with its diffs and screenshots,
+            answer a decision, and open a live terminal — over your own Tailscale network.
           </p>
           <a
             class="button button-small button-muted"
             href="https://github.com/mrinaldi2/flotilla-ios"
             >iPhone app on GitHub</a
           >
-          <p class="community-note">
-            By <a href="https://github.com/mrinaldi2">Manuel Rinaldi</a>, in its own repository.
-          </p>
+          <p class="community-note">Open source, in its own repository.</p>
         </div>
         <ul class="phone-row" aria-label="Flotilla iPhone app screenshots">
           <li>

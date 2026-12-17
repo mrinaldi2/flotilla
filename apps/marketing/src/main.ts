@@ -1,5 +1,9 @@
 import "../styles.css";
 import "../styles/features.css";
+import "../styles/ui.css";
+import "../styles/ui-views.css";
+import "../styles/scenes.css";
+import "../styles/needs.css";
 
 const nav = document.querySelector<HTMLElement>("[data-nav]");
 const year = document.querySelector<HTMLElement>("[data-year]");
