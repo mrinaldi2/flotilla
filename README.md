@@ -11,7 +11,9 @@ changes on an existing machine.
 
 Always-on, multi-bot desktop app with Claude Code or Codex CLI as the agent runtime.
 A Rust daemon (`flotillad`) runs on macOS or Windows; the Tauri desktop client attaches
-from any machine. See the [architecture](docs/architecture.md) for the system
+from any machine. The public homepage is
+[mrinaldi2.github.io/flotilla](https://mrinaldi2.github.io/flotilla/).
+See the [architecture](docs/architecture.md) for the system
 design and the [control-plane protocol](docs/protocol.md) for client APIs.
 Native Windows x64 builds and local-daemon setup are described in
 [Windows build instructions](docs/windows.md).
@@ -31,6 +33,7 @@ crates/bus/       shared types, SQLite schema, envelope format
 crates/flotillad/      daemon: runtime adapters, durable delivery, scheduler,
                   MCP bridge, WebSocket control plane
 apps/desktop/     Tauri v2 + React + xterm.js client
+apps/marketing/   public homepage, published to GitHub Pages
 docs/             architecture, WS protocol v2, public-build configuration
 ops/              launchd plist + example flotillad.toml
 scripts/          repository checks (file-length rule)

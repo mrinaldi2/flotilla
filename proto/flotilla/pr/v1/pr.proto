@@ -264,7 +264,7 @@ message PullRequest {
   uint32 additions = 31;
   uint32 deletions = 32;
   uint32 files_changed = 33;
-  // The repository, "owner/name" (e.g. "mrinaldi2/gravity_os"): a project's
+  // The repository, "owner/name" (e.g. "mrinaldi2/flotilla-ios"): a project's
   // board can span several; numbers stay per project.
   string repo = 34;
   // merging, after the Undo window: why it isn't handed yet. "no_devops" =

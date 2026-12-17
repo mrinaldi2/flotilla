@@ -1,7 +1,8 @@
 # Flotilla marketing site
 
-Static Vite site with a small Cloudflare Worker route that resolves the latest
-macOS release from Flotilla's updater manifest.
+Static Vite site published as the public homepage. Download buttons link to
+GitHub Releases. An optional Cloudflare Worker route can still resolve the
+latest macOS release from Flotilla's updater manifest.
 
 ```sh
 pnpm install
@@ -9,14 +10,30 @@ pnpm dev
 pnpm check
 ```
 
+## GitHub Pages
+
+The `pages` workflow builds this directory with `VITE_BASE=/flotilla/` and
+deploys `dist/` to GitHub Pages. The published URL is
+`https://mrinaldi2.github.io/flotilla/`. Canonical and Open Graph URLs, the
+sitemap, and `robots.txt` use that origin. Asset paths in the HTML are relative
+so the same sources also work from the site root.
+
+A maintainer has to set the repository Pages source to **GitHub Actions**
+before the first deploy succeeds, and set the repository About description and
+Website field to Flotilla and that URL. Those settings are not stored in git.
+
+`vite dev` and `pnpm build` without `VITE_BASE` keep base `/` for local preview
+and the Cloudflare deploy. Set `VITE_BASE` when the site is served from a
+subpath, including the trailing slash.
+
 ## Cloudflare
 
 `wrangler.jsonc` serves the built files through Workers Static Assets on your
-account's `workers.dev` domain. It does not require the Flotilla domain or account.
-The Worker names in `wrangler.jsonc` and `wrangler.updater-bridge.jsonc` still say
+account's `workers.dev` domain. It does not require a custom domain. The Worker
+names in `wrangler.jsonc` and `wrangler.updater-bridge.jsonc` still say
 `gravity` on purpose: renaming them deploys new Workers, so they change only when
-the deployment moves. The canonical URLs still point at `getgravity.build` until a
-Flotilla domain is chosen.
+the deployment moves. The public homepage is the GitHub Pages site above; a
+Worker deploy is an optional mirror, and `/download/latest` exists only there.
 
 ```sh
 pnpm worker:dev

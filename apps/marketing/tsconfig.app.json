@@ -4,5 +4,5 @@
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "types": ["vitest"]
   },
-  "include": ["src/main.ts", "src/release.ts", "src/**/*.test.ts"]
+  "include": ["src/main.ts", "src/release.ts", "src/vite-env.d.ts", "src/**/*.test.ts"]
 }

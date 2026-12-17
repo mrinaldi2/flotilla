@@ -1,7 +1,13 @@
 {
   "name": "flotilla",
   "private": true,
+  "description": "A desktop workspace for AI coding agents",
   "license": "MIT",
+  "homepage": "https://mrinaldi2.github.io/flotilla/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mrinaldi2/flotilla.git"
+  },
   "scripts": {
     "verify": "node scripts/verify.mjs",
     "notices:generate": "python3 scripts/notices.py --generate",

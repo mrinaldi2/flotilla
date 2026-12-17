@@ -6,6 +6,8 @@ members = ["crates/bus", "crates/flotillad"]
 version = "0.24.0"
 edition = "2021"
 license = "MIT"
+homepage = "https://mrinaldi2.github.io/flotilla/"
+repository = "https://github.com/mrinaldi2/flotilla"
 
 [workspace.dependencies]
 anyhow = "1"
