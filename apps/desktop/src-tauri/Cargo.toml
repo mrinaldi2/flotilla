@@ -1,6 +1,6 @@
 [package]
 name = "flotilla-desktop"
-version = "0.24.0"
+version = "0.24.1"
 description = "Flotilla desktop client"
 license = "MIT"
 homepage = "https://mrinaldi2.github.io/flotilla/"
