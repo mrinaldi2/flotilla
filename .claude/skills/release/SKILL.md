@@ -129,9 +129,13 @@ confirm its version and GitHub artifact URL. Check the legacy manifest bridge
 and website download redirect too, and verify updater signatures against the
 existing public key. Keep the bridge for dormant installations.
 
-Also check the release notes: the workflow appends a Gatekeeper/`xattr`
-warning when notarization was unavailable. That is expected for builds without
-Apple credentials; official notarized distributions should treat it as a failure.
+Also check the release notes: the workflow appends a Gatekeeper note
+(shortcut-menu Open, and `xattr` when macOS still reports the app as damaged)
+when notarization was unavailable. That is expected for builds without Apple
+credentials; official notarized distributions should treat it as a failure.
+The macOS job must log `Signing with identity "-"` in that case, and
+`macOS signature verified (adhoc)`. A Developer ID release logs a real
+identity and `macOS signature verified (developer-id)`.
 
 ## Dry runs
 

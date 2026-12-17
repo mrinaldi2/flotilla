@@ -150,8 +150,10 @@ jobs:
 
       # With the APPLE_* secrets configured, Tauri signs with the Developer ID
       # certificate and notarizes the app, so end users get no Gatekeeper
-      # prompts. Without them the build falls back to an ad-hoc signature and
-      # the release notes include the quarantine workaround.
+      # prompts. Without them Tauri skips bundle signing entirely: the Mach-O
+      # keeps the linker's ad-hoc signature and the app has no CodeResources
+      # seal, which Gatekeeper reports as a damaged app. The build step then
+      # passes an ad-hoc identity so the bundle is sealed.
       - name: Enable signing and notarization
         id: signing
         env:
@@ -163,12 +165,16 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
           if [[ -z "$APPLE_CERTIFICATE" ]]; then
-            echo "No APPLE_CERTIFICATE secret — building an ad-hoc signed, unnotarized app."
+            echo "No APPLE_CERTIFICATE secret — sealing the app with an ad-hoc signature."
             echo "SIGNED=false" >> "$GITHUB_ENV"
             echo "signed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           for var in APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_SIGNING_IDENTITY APPLE_ID APPLE_PASSWORD APPLE_TEAM_ID; do
+            if [[ -z "${!var}" ]]; then
+              echo "APPLE_CERTIFICATE is set but $var is empty." >&2
+              exit 1
+            fi
             {
               echo "$var<<GHA_EOF"
               printf '%s\n' "${!var}"
@@ -191,11 +197,27 @@ jobs:
           VITE_POSTHOG_HOST: ${{ vars.POSTHOG_HOST || 'https://eu.i.posthog.com' }}
           VITE_POSTHOG_PROJECT_TOKEN: ${{ vars.POSTHOG_PROJECT_TOKEN }}
         run: |
+          # Deep-merged with any updater config. signingIdentity "-" is what
+          # makes Tauri seal the bundle; the default (no identity) skips
+          # signing. Hardened runtime stays on for Developer ID builds only —
+          # notarization requires it, and it is the wrong default for ad-hoc.
+          args=()
           if [[ "$UPDATER_ENABLED" == "true" ]]; then
-            pnpm tauri build --config "$FLOTILLA_RELEASE_CONFIG"
-          else
-            pnpm tauri build
+            args+=(--config "$FLOTILLA_RELEASE_CONFIG")
           fi
+          if [[ "$SIGNED" != "true" ]]; then
+            args+=(--config '{"bundle":{"macOS":{"signingIdentity":"-","hardenedRuntime":false}}}')
+          fi
+          pnpm tauri build "${args[@]}"
+
+      - name: Verify the app signature
+        run: |
+          mode=adhoc
+          if [[ "$SIGNED" == "true" ]]; then
+            mode=developer-id
+          fi
+          python3 scripts/macos_signature.py --mode "$mode" \
+            --app "apps/desktop/src-tauri/target/release/bundle/macos/Flotilla.app"
 
       - name: Collect DMG and updater artifact
         run: |
@@ -206,16 +228,35 @@ jobs:
             mv "$bundle"/macos/*.app.tar.gz.sig "dist/flotilla-desktop-$VERSION-aarch64.app.tar.gz.sig"
           fi
 
-      # Tauri notarizes and staples the .app; notarize the DMG container too
-      # so the download itself passes Gatekeeper's primary-signature check.
+      # The DMG is what users download. Confirm the copy inside it carries the
+      # same seal as the bundle on disk (bundle_dmg.sh runs after signing).
+      - name: Verify the app inside the DMG
+        run: |
+          mode=adhoc
+          if [[ "$SIGNED" == "true" ]]; then
+            mode=developer-id
+          fi
+          dmg="dist/flotilla-desktop-$VERSION-aarch64.dmg"
+          mountpoint=""
+          cleanup() {
+            if [[ -n "$mountpoint" ]]; then
+              hdiutil detach "$mountpoint" >/dev/null 2>&1 || hdiutil detach -force "$mountpoint" >/dev/null 2>&1 || true
+            fi
+          }
+          trap cleanup EXIT
+          mountpoint="$(hdiutil attach -nobrowse -readonly "$dmg" | sed -n 's#.*\(/Volumes/.*\)#\1#p' | tail -1)"
+          if [[ ! -d "$mountpoint/Flotilla.app" ]]; then
+            echo "The DMG does not contain Flotilla.app (mounted at ${mountpoint:-nothing})." >&2
+            exit 1
+          fi
+          python3 scripts/macos_signature.py --mode "$mode" --app "$mountpoint/Flotilla.app"
+
+      # Tauri notarizes and staples the .app, then drops the signing keychain.
+      # Sign the DMG with a fresh import before submitting it: the notary
+      # service rejects an unsigned disk image.
       - name: Notarize DMG
         if: env.SIGNED == 'true'
-        run: |
-          dmg="dist/flotilla-desktop-$VERSION-aarch64.dmg"
-          xcrun notarytool submit "$dmg" \
-            --apple-id "$APPLE_ID" --password "$APPLE_PASSWORD" \
-            --team-id "$APPLE_TEAM_ID" --wait
-          xcrun stapler staple "$dmg"
+        run: ./scripts/notarize-macos-dmg.sh "dist/flotilla-desktop-$VERSION-aarch64.dmg"
 
       - name: Verify packaged notices
         run: |
@@ -400,8 +441,15 @@ jobs:
           if [[ "$SIGNED" != "true" ]]; then
             cat >> notes.md <<'EOF'
 
-          > **Note:** this build is not notarized. Gatekeeper will block the
-          > first launch on another machine — clear the quarantine flag once:
+          > **Note:** this build is ad-hoc signed and has not been notarized.
+          > Drag Flotilla to Applications, then confirm the first open:
+          > right-click or Control-click **Flotilla**, choose **Open**, then
+          > **Open** again. The same confirmation is in System Settings →
+          > Privacy & Security → **Open Anyway**.
+          >
+          > If macOS says the app is damaged and should be moved to the Trash,
+          > the download's quarantine flag is sitting on an unsealed bundle.
+          > Clear it once, then open the app again:
           > `xattr -cr "/Applications/Flotilla.app"`
           EOF
           fi
