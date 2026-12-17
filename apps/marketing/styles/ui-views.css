@@ -1,0 +1,301 @@
+/* Project overview, team cards, and dashboard widgets. */
+
+.ui-scroll {
+  padding: 14px 16px 18px;
+}
+
+.ui-asof {
+  margin: 0 0 8px;
+  color: var(--text-dim);
+  font-size: 12px;
+  text-align: right;
+}
+
+.ui-widget {
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-raised);
+}
+
+.ui-widget h4 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 8px;
+  color: var(--text-strong);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ui-more {
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.ui-wide {
+  grid-column: 1 / -1;
+}
+
+.ui-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.ui-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+}
+
+.ui-row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.ui-glyph {
+  width: 18px;
+  flex: none;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+.ui-row-text {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ui-row-text strong {
+  color: var(--text-strong);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ui-row-text small,
+.ui-meta {
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+.ui-btn {
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-active);
+  color: var(--text);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.ui-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ui-strip li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+}
+
+.ui-strip b {
+  color: var(--text-strong);
+  font-size: 18px;
+}
+
+.ui-strip small {
+  color: var(--text-dim);
+  font-size: 11px;
+}
+
+.ui-alert {
+  border-color: var(--amber);
+}
+
+.ui-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 10px 0 0;
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+.ui-avatar {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.ui-avatar-md {
+  width: 28px;
+  height: 28px;
+}
+
+.ui-dot {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--text-faint);
+}
+
+.ui-dot-ready {
+  background: var(--green);
+}
+
+.ui-dot-working {
+  background: var(--blue);
+  box-shadow: 0 0 0 3px rgb(96 165 250 / 28%);
+}
+
+.ui-dot-you {
+  background: var(--amber);
+}
+
+.ui-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 4px;
+  color: var(--text-dim);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.ui-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 12px;
+  color: var(--text-dim);
+  font-size: 12.5px;
+}
+
+.ui-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.ui-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-raised);
+}
+
+.ui-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ui-card-head strong {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  color: var(--text-strong);
+  font-size: 15px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ui-new {
+  padding: 0 6px;
+  border-radius: 8px;
+  background: var(--amber);
+  color: var(--bg);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ui-line {
+  margin: 0;
+  overflow: hidden;
+  color: var(--text-dim);
+  font-size: 12.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ui-quote {
+  margin: 2px 0;
+  padding-left: 10px;
+  border-left: 3px solid var(--border);
+  color: var(--text);
+  font-size: 12px;
+}
+
+.ui-quote b {
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .ui-body {
+    flex-direction: column;
+  }
+
+  .ui-rail {
+    flex-direction: row;
+    width: auto;
+    justify-content: flex-start;
+    padding: 4px 8px 6px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ui-rail-item {
+    width: auto;
+    padding: 6px 10px;
+  }
+
+  .ui-rail-item span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .ui-conn {
+    margin: 0 8px;
+  }
+
+  .ui-grid,
+  .ui-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .ui-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ui-tabs {
+    flex-wrap: wrap;
+  }
+}
